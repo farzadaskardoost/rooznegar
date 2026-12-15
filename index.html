@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <meta name="color-scheme" content="light">
+    <meta name="application-name" content="روزنگار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:site_name" content="روزنگار">
+    <meta name="twitter:card" content="summary">
+    <meta name="description" content="روزنگار؛ ابزار فارسی و راست‌چین برای مدیریت وظایف، یادداشت‌ها، زیر‌وظیفه‌ها و برنامه‌ریزی روزانه.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="روزنگار | مدیریت وظایف روزانه">
+    <meta property="og:description" content="ابزار فارسی برای ثبت وظایف، یادداشت‌ها، زیر‌وظیفه‌ها و پیگیری برنامه روزانه.">
+    <title>روزنگار | مدیریت وظایف و برنامه‌ریزی روزانه</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#main-content" aria-label="رفتن به محتوای اصلی مدیریت وظایف">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>روزنگار</strong>
+                    <small>مدیریت هوشمند وظایف</small>
+                </span>
+            </a>
+            <div class="header-note">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>اطلاعات روی همین دستگاه ذخیره می‌شود</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell" id="main-content">
+        <section class="welcome-section" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">برنامه‌ریزی روزانه</p>
+                <h1 id="page-title">کارهای مهمت را، <span>با آرامش پیش ببر.</span></h1>
+                <p class="welcome-description">وظایفت را ثبت کن، اولویت بده و قدم‌به‌قدم پیشرفتت را ببین.</p>
+            </div>
+            <div class="today-card" aria-label="تاریخ امروز">
+                <span class="today-label">امروز</span>
+                <strong id="today-date">—</strong>
+            </div>
+        </section>
+
+        <section class="stats-grid" aria-label="خلاصه وضعیت وظایف">
+            <article class="stat-card stat-total">
+                <span class="stat-icon" aria-hidden="true">▤</span>
+                <div><p>کل وظایف</p><strong id="total-tasks" aria-live="polite">۰</strong></div>
+            </article>
+            <article class="stat-card stat-completed">
+                <span class="stat-icon" aria-hidden="true">✓</span>
+                <div><p>انجام‌شده</p><strong id="completed-tasks" aria-live="polite">۰</strong></div>
+            </article>
+            <article class="stat-card stat-pending">
+                <span class="stat-icon" aria-hidden="true">◷</span>
+                <div><p>باقی‌مانده</p><strong id="pending-tasks" aria-live="polite">۰</strong></div>
+            </article>
+            <article class="stat-card stat-overdue">
+                <span class="stat-icon" aria-hidden="true">!</span>
+                <div><p>عقب‌افتاده</p><strong id="overdue-tasks" aria-live="polite">۰</strong></div>
+            </article>
+        </section>
+
+        <section class="progress-panel" aria-label="میزان پیشرفت">
+            <div class="progress-heading">
+                <div><span class="section-kicker">پیشرفت کلی</span><strong id="progress-label">هنوز وظیفه‌ای ثبت نشده است</strong></div>
+                <strong class="progress-percent" id="progress-percent">۰٪</strong>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="درصد انجام وظایف" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progress-fill"></span>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <section class="panel form-panel" aria-labelledby="form-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-kicker">شروع یک قدم تازه</p>
+                        <h2 id="form-title">افزودن وظیفه</h2>
+                    </div>
+                    <span class="heading-symbol" aria-hidden="true">＋</span>
+                </div>
+
+                <form id="task-form" novalidate>
+                    <div class="field-group">
+                        <label for="task-input">عنوان وظیفه <span class="required-mark">*</span></label>
+                        <input type="text" id="task-input" name="title" maxlength="120" placeholder="مثلاً تمرین JavaScript" autocomplete="off" required>
+                        <small class="field-hint">عنوان کوتاه و روشن انتخاب کن.</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="task-priority">اولویت</label>
+                            <select id="task-priority" name="priority">
+                                <option value="low">کم</option>
+                                <option value="medium" selected>متوسط</option>
+                                <option value="high">زیاد</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="task-due-date">مهلت انجام</label>
+                            <div class="date-picker-control">
+                                <input type="text" id="task-due-date" name="dueDate" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۳" autocomplete="off" dir="ltr" aria-describedby="task-date-hint">
+                                <button type="button" class="date-picker-toggle" data-date-picker="task-due-date" aria-label="انتخاب مهلت از تقویم" aria-expanded="false" aria-controls="task-date-popover">▦</button>
+                                <div class="date-picker-popover" id="task-date-popover" data-date-popover="task-due-date" hidden></div>
+                            </div>
+                            <small class="field-hint" id="task-date-hint">از تقویم انتخاب کن یا تاریخ شمسی را دستی بنویس.</small>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="task-category">دسته‌بندی</label>
+                        <select id="task-category" name="category">
+                            <option value="uncategorized">بدون دسته</option>
+                            <option value="study">درس و مدرسه</option>
+                            <option value="programming">برنامه‌نویسی</option>
+                            <option value="personal">کارهای شخصی</option>
+                            <option value="home">خانه و خانواده</option>
+                            <option value="health">سلامت و ورزش</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </div>
+
+                    <button class="button button-primary submit-button" type="submit">
+                        <span aria-hidden="true">＋</span> افزودن به فهرست
+                    </button>
+                </form>
+                <p id="message" class="toast" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel tasks-panel" aria-labelledby="tasks-title">
+                <div class="tasks-heading">
+                    <div>
+                        <p class="section-kicker">فضای تمرکز تو</p>
+                        <h2 id="tasks-title" tabindex="-1">فهرست وظایف</h2>
+                    </div>
+                    <button type="button" id="clear-all" class="button button-quiet button-danger" disabled>حذف همه</button>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <span aria-hidden="true">⌕</span>
+                        <label class="visually-hidden" for="search-input">جست‌وجو در وظایف</label>
+                        <input type="search" id="search-input" placeholder="جست‌وجو در وظایف، یادداشت‌ها و زیر‌وظیفه‌ها..." autocomplete="off">
+                        <button type="button" id="clear-search" class="search-clear" aria-label="پاک کردن جست‌وجو" title="پاک کردن جست‌وجو" hidden>×</button>
+                    </div>
+                    <label class="sort-wrap">
+                        <span>مرتب‌سازی</span>
+                        <select id="sort-select" aria-label="مرتب‌سازی وظایف">
+                            <option value="newest">جدیدترین</option>
+                            <option value="oldest">قدیمی‌ترین</option>
+                            <option value="priority-high">اولویت زیاد به کم</option>
+                            <option value="priority-low">اولویت کم به زیاد</option>
+                            <option value="due-soon">نزدیک‌ترین مهلت</option>
+                        </select>
+                    </label>
+                    <label class="category-filter-wrap">
+                        <span>دسته‌بندی</span>
+                        <select id="category-filter" aria-label="فیلتر بر اساس دسته‌بندی">
+                            <option value="all">همه دسته‌ها</option>
+                            <option value="uncategorized">بدون دسته</option>
+                            <option value="study">درس و مدرسه</option>
+                            <option value="programming">برنامه‌نویسی</option>
+                            <option value="personal">کارهای شخصی</option>
+                            <option value="home">خانه و خانواده</option>
+                            <option value="health">سلامت و ورزش</option>
+                            <option value="other">سایر</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="filter-tabs" role="group" aria-label="فیلتر وظایف">
+                    <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">همه <span id="filter-all-count">۰</span></button>
+                    <button type="button" class="filter-button" data-filter="pending" aria-pressed="false">باقی‌مانده <span id="filter-pending-count">۰</span></button>
+                    <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">انجام‌شده <span id="filter-completed-count">۰</span></button>
+                    <button type="button" class="filter-button" data-filter="overdue" aria-pressed="false">عقب‌افتاده <span id="filter-overdue-count">۰</span></button>
+                </div>
+
+                <p id="task-results-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+                <div class="bulk-actions" id="bulk-actions" aria-label="عملیات گروهی وظایف">
+                    <label class="bulk-select-all">
+                        <input type="checkbox" id="select-all-visible" disabled>
+                        <span>انتخاب همه موارد نمایش‌داده‌شده</span>
+                    </label>
+                    <span class="selected-count" id="selected-count" aria-live="polite">۰ مورد انتخاب‌شده</span>
+                    <button type="button" id="delete-selected" class="button button-quiet button-danger" disabled>حذف انتخاب‌شده‌ها</button>
+                </div>
+
+                <ul id="task-list" class="task-list" aria-live="off" aria-busy="false">
+                    <li class="loading-state">در حال آماده‌سازی فهرست...</li>
+                </ul>
+
+                <nav class="task-pagination" id="task-pagination" aria-label="صفحه‌بندی فهرست وظایف" hidden>
+                    <button type="button" class="button button-quiet" id="page-prev" disabled>صفحه قبل</button>
+                    <span id="page-status" aria-live="polite">صفحه ۱ از ۱</span>
+                    <button type="button" class="button button-quiet" id="page-next" disabled>صفحه بعد</button>
+                </nav>
+
+                <section class="backup-panel" aria-labelledby="backup-title">
+                    <div class="backup-copy">
+                        <strong id="backup-title">پشتیبان‌گیری از اطلاعات</strong>
+                        <p>وظایفت را در یک فایل ذخیره کن یا از فایل پشتیبان قبلی بازیابی کن.</p>
+                    </div>
+                    <div class="backup-actions">
+                        <button type="button" id="export-backup" class="button button-quiet">↓ دریافت پشتیبان</button>
+                        <button type="button" id="export-raw-data" class="button button-quiet button-danger" hidden>دریافت نسخه خام برای بازیابی</button>
+                        <button type="button" id="import-backup" class="button button-quiet">↑ بازیابی پشتیبان</button>
+                        <input type="file" id="backup-file" accept=".json,application/json" class="visually-hidden" aria-label="انتخاب فایل پشتیبان JSON">
+                    </div>
+                    <p id="backup-message" class="backup-message" role="status" aria-live="polite"></p>
+                </section>
+
+                <details class="feature-disclosure calendar-disclosure">
+                    <summary class="feature-disclosure-summary">
+                        <span class="disclosure-title">تقویم وظایف</span>
+                        <span class="disclosure-hint">نمای ماهانه و وظایف هر روز</span>
+                        <span class="disclosure-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                <section class="feature-panel calendar-panel" aria-labelledby="calendar-title">
+                    <div class="feature-heading">
+                        <div><p class="section-kicker">نمای ماهانه</p><h2 id="calendar-title">تقویم وظایف</h2></div>
+                        <div class="calendar-nav">
+                            <button type="button" class="button button-quiet" id="calendar-prev" aria-label="ماه قبل">‹</button>
+                            <strong id="calendar-month-label">—</strong>
+                            <button type="button" class="button button-quiet" id="calendar-next" aria-label="ماه بعد">›</button>
+                        </div>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div>
+                    <div id="calendar-grid" class="calendar-grid" aria-label="روزهای ماه"></div>
+                    <div class="calendar-day-panel"><strong id="calendar-selected-label" aria-live="polite">وظایف روز انتخاب‌شده</strong><ul id="calendar-day-tasks" class="calendar-day-tasks" aria-live="polite"><li>روزی را از تقویم انتخاب کن.</li></ul></div>
+                </section>
+                </details>
+
+                <details class="feature-disclosure">
+                    <summary class="feature-disclosure-summary">
+                        <span class="disclosure-title">اعلان‌های مرورگر</span>
+                        <span class="disclosure-hint">یادآوری موعد وظایف</span>
+                        <span class="disclosure-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                <section class="feature-panel notification-panel" aria-labelledby="notification-title">
+                    <div class="feature-heading"><div><p class="section-kicker">یادآوری موعدها</p><h2 id="notification-title">اعلان‌های مرورگر</h2></div><span id="notification-status" class="feature-status">غیرفعال</span></div>
+                    <p class="feature-description">برای دریافت یادآوری موعد امروز و فردا، اجازه اعلان را فعال کن. یادآوری‌ها هنگام باز بودن روزنگار بررسی می‌شوند.</p>
+                    <button type="button" id="enable-notifications" class="button button-primary">فعال‌سازی اعلان‌ها</button>
+                    <p id="notification-message" class="backup-message" role="status" aria-live="polite"></p>
+                </section>
+                </details>
+
+                <details class="feature-disclosure">
+                    <summary class="feature-disclosure-summary">
+                        <span class="disclosure-title">سطل زباله</span>
+                        <span class="disclosure-hint">بازیابی یا حذف دائمی وظایف</span>
+                        <span class="disclosure-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                <section class="feature-panel trash-panel" aria-labelledby="trash-title">
+                    <div class="feature-heading"><div><p class="section-kicker">مدیریت حذف‌ها</p><h2 id="trash-title">سطل زباله <span id="trash-count" class="trash-count">۰</span></h2></div><div class="trash-heading-actions"><button type="button" id="restore-all-trash" class="button button-quiet" disabled>بازیابی همه</button><button type="button" id="empty-trash" class="button button-quiet button-danger" disabled>خالی‌کردن سطل</button></div></div>
+                    <p class="feature-description">وظایف حذف‌شده تا زمانی که این بخش را خالی نکنی، قابل بازیابی هستند.</p>
+                    <ul id="trash-list" class="trash-list"><li class="trash-empty">سطل زباله خالی است.</li></ul>
+                </section>
+                </details>
+
+                <p class="storage-note"><span aria-hidden="true">🔒</span> وظایف در حافظه مرورگر همین دستگاه نگهداری می‌شوند.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>روزنگار <span aria-hidden="true">·</span> ساخته‌شده با HTML، CSS و JavaScript</p>
+        <p>قدم‌های کوچک، پیشرفت‌های بزرگ.</p>
+    </footer>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-dialog-title" aria-modal="true">
+        <form id="edit-form" method="dialog">
+            <div class="dialog-heading">
+                <div><p class="section-kicker">به‌روزرسانی</p><h2 id="edit-dialog-title">ویرایش وظیفه</h2></div>
+                <button type="button" class="icon-button" id="close-edit" aria-label="بستن پنجره">×</button>
+            </div>
+            <input type="hidden" id="edit-task-id">
+            <div class="field-group">
+                <label for="edit-task-title">عنوان وظیفه</label>
+                <input type="text" id="edit-task-title" maxlength="120" autocomplete="off" required>
+            </div>
+            <div class="form-row">
+                <div class="field-group">
+                    <label for="edit-task-priority">اولویت</label>
+                    <select id="edit-task-priority">
+                        <option value="low">کم</option>
+                        <option value="medium">متوسط</option>
+                        <option value="high">زیاد</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="edit-task-due-date">مهلت انجام</label>
+                    <div class="date-picker-control">
+                        <input type="text" id="edit-task-due-date" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۳" autocomplete="off" dir="ltr" aria-describedby="edit-date-hint">
+                        <button type="button" class="date-picker-toggle" data-date-picker="edit-task-due-date" aria-label="انتخاب مهلت از تقویم" aria-expanded="false" aria-controls="edit-date-popover">▦</button>
+                        <div class="date-picker-popover" id="edit-date-popover" data-date-popover="edit-task-due-date" hidden></div>
+                    </div>
+                    <small class="field-hint" id="edit-date-hint">از تقویم انتخاب کن یا تاریخ شمسی را دستی بنویس.</small>
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="edit-task-category">دسته‌بندی</label>
+                <select id="edit-task-category">
+                    <option value="uncategorized">بدون دسته</option>
+                    <option value="study">درس و مدرسه</option>
+                    <option value="programming">برنامه‌نویسی</option>
+                    <option value="personal">کارهای شخصی</option>
+                    <option value="home">خانه و خانواده</option>
+                    <option value="health">سلامت و ورزش</option>
+                    <option value="other">سایر</option>
+                </select>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" class="button button-quiet" id="cancel-edit">انصراف</button>
+                <button type="submit" class="button button-primary">ذخیره تغییرات</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
